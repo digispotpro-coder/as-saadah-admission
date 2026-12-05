@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>As-Sa'adah | السعادہ ریلیجس ایمپاورمنٹ پروگرام — ٹیک بوٹ کیمپ پورٹل</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  @font-face { font-family: 'Jameel Noori Nastaleeq'; src: local('Jameel Noori Nastaleeq Kasheeda'), local('Jameel Noori Nastaleeq'); }
+  :root { --angel-green:#003C25; --angel-green-dark:#002617; --angel-green-card:#00472C; --golden-yellow:#EBC74C; --golden-hover:#d4b038; --white:#FFFFFF; --off-white:#F3F6F4; --danger:#ef4444; --emerald-bright:#34d399; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background-color:var(--angel-green-dark); background-image:radial-gradient(circle at top right,#004d30 0%,#002617 65%,#001a10 100%); color:var(--white); font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu','Montserrat',sans-serif; line-height:2.1; user-select:none; min-height:100vh; display:flex; flex-direction:column; }
+  .urdu { font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif; line-height:2.3; }
+  .eng { font-family:'Montserrat',sans-serif; direction:ltr; text-align:left; line-height:1.6; }
+  .brand-header { position:sticky; top:0; z-index:1000; background:rgba(0,38,23,0.96); backdrop-filter:blur(12px); border-bottom:2px solid var(--golden-yellow); padding:12px 28px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:15px; box-shadow:0 4px 20px rgba(0,0,0,0.4); }
+  .logo-area { display:flex; align-items:center; gap:16px; }
+  .logo-box { background:var(--white); padding:6px 14px; border-radius:10px; border:1.5px solid var(--golden-yellow); display:flex; align-items:center; justify-content:center; }
+  .logo-box img { height:46px; width:auto; display:block; }
+  .program-badge { border-right:2px solid var(--golden-yellow); padding-right:14px; direction:ltr; text-align:left; }
+  .program-badge .rep-title { font-family:'Montserrat',sans-serif; font-weight:800; font-size:0.95rem; color:var(--golden-yellow); letter-spacing:1.5px; text-transform:uppercase; line-height:1.2; }
+  .program-badge .rep-sub { font-family:'Mongolian Baiti',serif; font-size:0.8rem; color:var(--white); letter-spacing:2px; }
+  .stats-pill { display:flex; gap:12px; align-items:center; direction:ltr; flex-wrap:wrap; }
+  .badge { background:var(--angel-green); color:var(--white); padding:6px 14px; border-radius:99px; font-family:'Montserrat',sans-serif; font-size:0.8rem; font-weight:700; border:1px solid rgba(235,199,76,0.4); }
+  .badge.timer-ok { color:var(--golden-yellow); border-color:var(--golden-yellow); }
+  .badge.timer-warn { background:rgba(239,68,68,0.2); color:#fca5a5; border-color:var(--danger); animation:pulse 1s infinite; }
+  @keyframes pulse { 50% { opacity:0.65; } }
+  .container { max-width:900px; width:100%; margin:30px auto; padding:0 18px; flex:1; }
+  .card { background:linear-gradient(145deg,var(--angel-green) 0%,#002e1c 100%); border:1.5px solid rgba(235,199,76,0.45); border-radius:18px; padding:32px; margin-bottom:24px; box-shadow:0 15px 35px rgba(0,0,0,0.45); position:relative; }
+  .card::before { content:""; position:absolute; top:0; left:24px; right:24px; height:3px; background:linear-gradient(90deg,transparent,var(--golden-yellow),transparent); }
+  .hidden { display:none !important; }
+  .patron-banner { background:rgba(235,199,76,0.12); border:1px solid rgba(235,199,76,0.4); border-radius:10px; padding:8px 16px; text-align:center; color:var(--golden-yellow); font-size:0.95rem; margin-bottom:18px; }
+  h1 { font-size:1.75rem; color:var(--golden-yellow); margin-bottom:6px; font-weight:700; }
+  h2 { font-size:1.35rem; color:var(--golden-yellow); margin-bottom:18px; border-bottom:1px solid rgba(235,199,76,0.3); padding-bottom:10px; }
+  .bi-box { display:grid; grid-template-columns:1fr 1fr; gap:22px; background:rgba(0,26,16,0.7); padding:20px; border-radius:14px; border:1px solid rgba(235,199,76,0.35); margin:18px 0; }
+  @media(max-width:720px){ .bi-box{grid-template-columns:1fr;} .card{padding:22px;} }
+  .form-group { margin-bottom:20px; }
+  label { display:block; font-weight:700; margin-bottom:6px; color:var(--white); font-size:1.05rem; }
+  label span.sub-eng { display:block; font-family:'Montserrat',sans-serif; font-size:0.82rem; font-weight:600; color:var(--golden-yellow); direction:ltr; text-align:left; margin-top:-4px; }
+  input, select, textarea { width:100%; padding:12px 16px; border-radius:10px; background:rgba(0,24,15,0.9); border:1.5px solid rgba(235,199,76,0.35); color:var(--white); font-size:1rem; font-family:'Montserrat','Jameel Noori Nastaleeq',sans-serif; transition:0.25s; }
+  input:focus, select:focus, textarea:focus { outline:none; border-color:var(--golden-yellow); box-shadow:0 0 0 3px rgba(235,199,76,0.15); }
+  .error-text { color:#fca5a5; font-family:'Montserrat',sans-serif; font-size:0.85rem; direction:ltr; text-align:left; margin-top:4px; display:none; }
+  .q-block { background:rgba(0,24,15,0.75); padding:20px; border-radius:14px; border:1px solid rgba(235,199,76,0.25); margin-bottom:20px; }
+  .q-tag { display:inline-block; font-family:'Montserrat',sans-serif; font-size:0.75rem; padding:3px 12px; border-radius:99px; margin-bottom:10px; font-weight:700; }
+  .tag-easy { background:rgba(52,211,153,0.15); color:#6ee7b7; border:1px solid #34d399; }
+  .tag-med { background:rgba(235,199,76,0.18); color:var(--golden-yellow); border:1px solid var(--golden-yellow); }
+  .tag-hard { background:rgba(239,68,68,0.18); color:#fca5a5; border:1px solid #ef4444; }
+  .opt-label { display:flex; align-items:center; gap:12px; padding:11px 16px; margin-top:10px; border-radius:10px; background:var(--angel-green); border:1px solid rgba(235,199,76,0.25); cursor:pointer; transition:0.2s; }
+  .opt-label:hover { border-color:var(--golden-yellow); background:#004d30; }
+  .opt-label input { width:auto; accent-color:var(--golden-yellow); transform:scale(1.2); }
+  .btn-row { display:flex; justify-content:space-between; gap:14px; margin-top:26px; flex-wrap:wrap; }
+  .btn { padding:12px 28px; border-radius:10px; border:none; font-weight:700; font-size:1.05rem; cursor:pointer; transition:0.25s; font-family:'Jameel Noori Nastaleeq','Montserrat',sans-serif; }
+  .btn:disabled { opacity:0.6; cursor:not-allowed; transform:none !important; }
+  .btn-primary { background:linear-gradient(135deg,var(--golden-yellow) 0%,#d9b236 100%); color:var(--angel-green-dark); box-shadow:0 4px 15px rgba(235,199,76,0.3); }
+  .btn-primary:hover { background:var(--white); color:var(--angel-green-dark); transform:translateY(-1px); }
+  .btn-secondary { background:rgba(255,255,255,0.1); color:var(--white); border:1px solid rgba(235,199,76,0.4); }
+  .btn-secondary:hover { background:rgba(255,255,255,0.2); }
+  .steps { display:flex; gap:8px; margin-bottom:22px; }
+  .step-dot { flex:1; height:7px; background:rgba(255,255,255,0.15); border-radius:99px; transition:0.3s; }
+  .step-dot.active { background:var(--golden-yellow); box-shadow:0 0 10px rgba(235,199,76,0.5); }
+  #securityAlert { position:fixed; bottom:24px; right:24px; z-index:2000; background:#991b1b; color:var(--white); border:1.5px solid var(--golden-yellow); padding:14px 22px; border-radius:12px; font-weight:700; box-shadow:0 10px 30px rgba(0,0,0,0.6); display:none; }
+  .brand-footer { background:#001f13; border-top:2px solid var(--golden-yellow); padding:18px 28px; margin-top:40px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:15px; font-family:'Montserrat',sans-serif; font-size:0.85rem; direction:ltr; }
+  .brand-footer a { color:var(--golden-yellow); text-decoration:none; font-weight:700; }
+  .footer-contacts { display:flex; gap:20px; flex-wrap:wrap; color:var(--white); }
+  .footer-contacts span strong { color:var(--golden-yellow); }
+  .review-box { background:rgba(0,26,16,0.7); border:1px solid rgba(235,199,76,0.35); border-radius:12px; padding:18px; font-family:'Montserrat',sans-serif; direction:ltr; text-align:left; font-size:0.9rem; line-height:1.7; }
+  .success-check { font-size:3rem; text-align:center; }
+</style>
+</head>
+<body>
+<header class="brand-header">
+  <div class="logo-area">
+    <div class="logo-box">
+      <img src="assaadah logo.png" alt="As-Sa'adah Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+      <span style="display:none; color:#003C25; font-weight:800; font-family:'Montserrat',sans-serif; font-size:1.1rem;">as-sa‘ādah | السعادہ</span>
+    </div>
+    <div class="program-badge"><div class="rep-title">RELIGIOUS</div><div class="rep-sub">EMPOWERMENT PROGRAM</div></div>
+  </div>
+  <div class="stats-pill">
+    <div class="badge" id="stepIndicator">Step 1 / 5</div>
+    <div class="badge timer-ok" id="timerDisplay">⏱ 00:00 / 15:00</div>
+    <div class="badge" id="violationBadge">🛡️ Alerts: 0</div>
+  </div>
+</header>
+<div id="securityAlert">⚠️ وارننگ: اسکرین تبدیل کرنا یا اسکرین شاٹ لینا ممنوع ہے! آپ کے اسکور سے نمبر کاٹے جا رہے ہیں۔</div>
+<main class="container">
+  <div class="card" id="step0">
+    <div class="patron-banner urdu">زیرِ سرپرستی: <strong>حضرت مولانا منیر احمد علوی صاحب دامت برکاتہم</strong> — السعادہ</div>
+    <div style="text-align:center; margin-bottom:16px;">
+      <p style="color:var(--golden-yellow); font-size:1.2rem; font-weight:700;">وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ</p>
+      <p class="urdu" style="text-align:center; font-size:0.95rem; color:#cbd5e1;">"جو اللہ پر بھروسہ کرتا ہے، اللہ اس کے لیے کافی ہے۔" — سورہ طلاق (65:3)</p>
+    </div>
+    <h1 class="urdu" style="text-align:center;">السعادہ دینی بااختیار پروگرام — عملی تکنیکی تربیتی کیمپ</h1>
+    <p class="urdu" style="text-align:center; color:var(--golden-yellow); font-weight:700; font-size:1.05rem;">اہلیت جانچ اور داخلہ امتحان — عید کے بعد اسلام آباد کا گروہ</p>
+    <div class="bi-box" style="grid-template-columns:1fr;">
+      <div class="urdu">
+        <h3 style="color:var(--golden-yellow); margin-bottom:6px;">اہم ہدایات (برائے امیدواران):</h3>
+        <ul style="padding-right:20px; font-size:0.98rem;">
+          <li><strong>خصوصی شعبہ جات:</strong> انٹرنیٹی حفاظت، خرد برقی پرزوں کی بناوٹ اور تصویری حسابی اکائی کی تربیت۔</li>
+          <li><strong>منصفانہ وقت:</strong> معیاری وقت <strong>15 منٹ</strong> ہے۔ فارم خود بخود بند نہیں ہوگا، لیکن 15 منٹ سے زیادہ وقت لینے پر ہر اضافی منٹ پر نمبر کم ہوتے جائیں گے۔</li>
+          <li><strong>رفتار اور درستگی:</strong> تیز اور درست جوابات پر اضافی انعام ملے گا، تاہم غلط اندازے لگانے پر انعام نہیں ملے گا۔ تیز اور درست مکمل کرنے پر زیادہ سے زیادہ <strong>20 اضافی نمبر</strong> ملیں گے، اس کے لیے کم از کم آدھے جوابات درست ہونا ضروری ہیں۔</li>
+          <li><strong>نگرانی:</strong> ٹیسٹ کے دوران صفحہ بدلنا، کھڑکی چھوٹی کرنا، نقل کرنا، چسپاں کرنا اور پردے کی تصویر لینا درج ہو رہا ہے اور اس پر نمبر کاٹے جائیں گے۔</li>
+          <li><strong>یکساں موقع:</strong> ایک شناختی کارڈ پر صرف ایک بار فارم جمع ہو سکے گا۔</li>
+        </ul>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:24px;"><button class="btn btn-primary" onclick="startAssessment()">ٹیسٹ اور رجسٹریشن شروع کریں ←</button></div>
+  </div>
+
+  <div class="steps hidden" id="progressBar">
+    <div class="step-dot active" id="dot1"></div><div class="step-dot" id="dot2"></div><div class="step-dot" id="dot3"></div><div class="step-dot" id="dot4"></div><div class="step-dot" id="dot5"></div>
+  </div>
+
+  <div class="card hidden" id="step1">
+    <h2>مرحلہ 1: ذاتی اور سرپرست کے کوائف <span class="sub-eng">Step 1: Personal &amp; Guardian Verification</span></h2>
+    <div class="form-group"><label>پورا نام (شناختی کارڈ / ب-فارم کے مطابق) <span class="sub-eng">Full Name (Official)</span></label><input type="text" id="fullName" placeholder="مثال: محمد احمد / Muhammad Ahmad"></div>
+    <div class="form-group"><label>والد یا سرپرست کا نام <span class="sub-eng">Father's / Guardian's Name</span></label><input type="text" id="guardianName" placeholder="والد یا سرپرست کا مکمل نام"></div>
+    <div class="form-group"><label>والد یا سرپرست کا رابطہ نمبر <span class="sub-eng">Father's / Guardian's Contact Number</span></label><input type="tel" id="guardianPhone" placeholder="03XXXXXXXXX"><div class="error-text" id="err-guardianPhone">11 digits, 03 se shuru hona chahiye.</div></div>
+    <div class="form-group"><label>طالب علم کا شناختی کارڈ یا ب-فارم نمبر (13 ہندسے) <span class="sub-eng">Student CNIC / B-Form Number</span></label><input type="text" id="cnic" maxlength="15" placeholder="6110112345671"><div class="error-text" id="err-cnic">CNIC 13 digits ka hona chahiye.</div></div>
+    <div class="form-group"><label>طالب علم کا فعال واٹس ایپ نمبر <span class="sub-eng">Active WhatsApp Number</span></label><input type="tel" id="whatsapp" placeholder="03XXXXXXXXX"><div class="error-text" id="err-whatsapp">11 digits, 03 se shuru hona chahiye.</div></div>
+    <div class="form-group"><label>مستقل اور موجودہ شہر <span class="sub-eng">Permanent &amp; Current City</span></label><input type="text" id="city" placeholder="مثال: اسلام آباد / لاہور / کراچی"></div>
+    <div class="btn-row"><div></div><button class="btn btn-primary" onclick="nextStep(1,2)">اگلا مرحلہ / Next Step →</button></div>
+  </div>
+
+  <div class="card hidden" id="step2">
+    <h2>مرحلہ 2: دینی و عصری تعلیم اور ادارہ <span class="sub-eng">Step 2: Religious &amp; Formal Education</span></h2>
+    <div class="form-group"><label>حالیہ یا سابقہ مدرسے / ادارے کا نام اور شہر <span class="sub-eng">Madrasah / Institution Name &amp; City</span></label><input type="text" id="madrasah" placeholder="ادارے کا مکمل نام اور شہر"></div>
+    <div class="form-group"><label>مہتمم یا استاد کا نام و رابطہ نمبر (تصدیق کے لیے) <span class="sub-eng">Madrasah Administrator / Teacher Reference</span></label><input type="text" id="reference" placeholder="نام اور موبائل نمبر"></div>
+    <div class="form-group"><label>دینی تعلیم کا درجہ <span class="sub-eng">Level of Religious Education</span></label><select id="religiousEdu"><option value="">-- منتخب کریں / Select --</option><option value="Dawrah-e-Hadith">دورہ حدیث (فارغ التحصیل) / Dawrah-e-Hadith</option><option value="Mawquf Alayh">موقوف علیہ (سابعہ) / Mawquf Alayh</option><option value="Sadisah/Khamisah">سادسہ یا خامسہ / Sadisah or Khamisah</option><option value="Hifz">حفظِ قرآن مع تجوید / Hifz-ul-Quran</option><option value="Other">دیگر / Other</option></select></div>
+    <div class="form-group"><label>عصری تعلیم <span class="sub-eng">Formal Education</span></label><select id="formalEdu"><option value="">-- منتخب کریں / Select --</option><option value="Matric">میٹرک / Matric</option><option value="Intermediate">انٹرمیڈیٹ (FA/FSc/ICS) / Intermediate</option><option value="Graduation">گریجویشن (BA/BSc/BS) / Graduation</option><option value="None">عصری تعلیم نہیں ہے / None</option></select></div>
+    <div class="form-group"><label>پسندیدہ ٹیکنیکل ٹریک <span class="sub-eng">Preferred Specialized Track</span></label><select id="track"><option value="">-- شعبہ منتخب کریں / Select Track --</option><option value="Cybersecurity">سائبر سیکیورٹی / Cybersecurity</option><option value="Chip Designing">چپ ڈیزائننگ / Chip Designing</option><option value="GPU Training">جی پی یو ٹریننگ / GPU Training</option><option value="Panel Choice">پینل میری صلاحیت کے مطابق فیصلہ کرے / Panel's Choice</option></select></div>
+    <div class="form-group"><label>ذاتی لیپ ٹاپ اور کمپیوٹر تجربہ <span class="sub-eng">Laptop Ownership &amp; Computer Experience</span></label><select id="techReadiness"><option value="">-- منتخب کریں / Select --</option><option value="Own Laptop + Intermediate">ذاتی لیپ ٹاپ ہے + کمپیوٹر استعمال جانتا ہوں</option><option value="No Laptop + Basic">لیپ ٹاپ نہیں ہے + بنیادی کمپیوٹر جانتا ہوں</option><option value="Complete Beginner">بالکل نیا ہوں (صفر سے سیکھوں گا)</option></select></div>
+    <div class="btn-row"><button class="btn btn-secondary" onclick="prevStep(2,1)">← پچھلا / Back</button><button class="btn btn-primary" onclick="nextStep(2,3)">ٹیسٹ شروع کریں / Proceed to Test →</button></div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="card hidden" id="step3">
+    <h2>مرحلہ 3: ذہنی استعداد، مارکیٹ اور ٹیکنیکل ٹیسٹ <span class="sub-eng">Step 3: Adaptive Aptitude, Market &amp; Tech Assessment (14 Questions)</span></h2>
+    <div id="quizContainer"></div>
+    <div class="btn-row"><button class="btn btn-secondary" onclick="prevStep(3,2)">← پچھلا / Back</button><button class="btn btn-primary" onclick="nextStep(3,4)">اگلا مرحلہ / Next Step →</button></div>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="card hidden" id="step4">
+    <h2>مرحلہ 4: عملی سوچ اور دستیابی <span class="sub-eng">Step 4: Practical Mindset &amp; Availability</span></h2>
+    <div class="form-group">
+      <label>عملی سوال: اگر آپ کو انگریزی زبان میں ایک نیا ٹیکنیکل ٹول دیا جائے اور استاد 24 گھنٹے دستیاب نہ ہوں، تو آپ خود اسے سیکھنے کے لیے کیا 3 اقدامات کریں گے؟ <span class="sub-eng">Scenario: What 3 steps will you take to learn an unfamiliar English tech tool yourself?</span></label>
+      <textarea id="scenario" rows="4" placeholder="1. ...&#10;2. ...&#10;3. ..."></textarea>
+    </div>
+    <div class="form-group">
+      <label>بوٹ کیمپ کے لیے دستیابی <span class="sub-eng">Availability for Bootcamp (Islamabad, Physical)</span></label>
+      <select id="availability"><option value="">-- منتخب کریں / Select --</option><option value="Full-time">فل ٹائم / Full-time</option><option value="Part-time">پارٹ ٹائم / Part-time</option><option value="Weekends only">صرف ویک اینڈ / Weekends only</option></select>
+    </div>
+    <div class="form-group">
+      <label>آپ اس بوٹ کیمپ سے کیا حاصل کرنا چاہتے ہیں؟ (2-3 جملے) <span class="sub-eng">What do you want to achieve from this bootcamp?</span></label>
+      <textarea id="motivation" rows="3" placeholder="مثال: میں سائبر سیکیورٹی سیکھ کر حلال روزگار حاصل کرنا چاہتا ہوں..."></textarea>
+    </div>
+    <div class="btn-row"><button class="btn btn-secondary" onclick="prevStep(4,3)">← پچھلا / Back</button><button class="btn btn-primary" onclick="nextStep(4,5)">جائزہ دیکھیں / Review →</button></div>
+  </div>
+
+  <!-- STEP 5 : REVIEW + SUBMIT -->
+  <div class="card hidden" id="step5">
+    <h2>مرحلہ 5: جائزہ اور جمع کروائیں <span class="sub-eng">Step 5: Review &amp; Submit</span></h2>
+    <div class="review-box" id="reviewBox"></div>
+    <p class="eng" id="scorePreview" style="margin-top:14px; color:var(--golden-yellow); font-weight:700;"></p>
+    <div class="btn-row"><button class="btn btn-secondary" onclick="prevStep(5,4)">← پچھلا / Back</button><button class="btn btn-primary" id="submitBtn" onclick="submitForm()">فارم جمع کروائیں / Submit Form ✓</button></div>
+    <p class="eng" id="submitMsg" style="margin-top:12px; font-size:0.85rem; color:#cbd5e1;"></p>
+  </div>
+
+  <!-- SUCCESS -->
+  <div class="card hidden" id="stepSuccess" style="text-align:center;">
+    <div class="success-check">✅</div>
+    <h1 class="urdu">الحمدللہ! آپ کا فارم کامیابی سے جمع ہو گیا ہے</h1>
+    <p class="eng" style="text-align:center;">Your application has been submitted successfully.</p>
+    <p class="eng" style="text-align:center; margin-top:10px;">Reference ID: <strong id="refId" style="color:var(--golden-yellow);">—</strong></p>
+    <p class="urdu" style="margin-top:10px;">براہ کرم یہ Reference ID سنبھال کر رکھیں۔ میرٹ لسٹ کا اعلان واٹس ایپ پر کیا جائے گا۔</p>
+    <p class="eng" id="finalScoreLine" style="text-align:center; margin-top:8px; color:var(--golden-yellow);"></p>
+  </div>
+</main>
+<footer class="brand-footer">
+  <div>© 2026 <strong style="color:var(--golden-yellow);">As-Sa'adah</strong> — Religious Empowerment Program</div>
+  <div class="footer-contacts"><span><strong>Program:</strong> Physical Tech Bootcamp — Islamabad</span><span><strong>Tracks:</strong> Cybersecurity • Chip Designing • GPU Training</span></div>
+</footer>
+<script>
+/* ===== CONFIG: yahan apna Apps Script Web App URL paste karein ===== */
+const APPS_SCRIPT_URL = ""; // e.g. "https://script.google.com/macros/s/AKfyc.../exec"
+/* ==================================================================== */
+
+const QUESTIONS = [
+  { tag:"Easy", cls:"tag-easy", q:"2, 4, 8, 16, ___ ? Agla number kya hoga?", opts:["20","24","32","30"], ans:2 },
+  { tag:"Easy", cls:"tag-easy", q:"200 ka 15% kitna hota hai?", opts:["20","25","30","35"], ans:2 },
+  { tag:"Easy", cls:"tag-easy", q:"Computer mein CPU ka kaam kya hai?", opts:["Data store karna","Data process karna","Internet chalana","Screen dikhana"], ans:1 },
+  { tag:"Easy", cls:"tag-easy", q:"In mein se Input Device konsa hai?", opts:["Monitor","Printer","Keyboard","Speaker"], ans:2 },
+  { tag:"Medium", cls:"tag-med", q:"Choose the correct English sentence:", opts:["He go to school daily.","He goes to school daily.","He going to school daily.","He gone to school daily."], ans:1 },
+  { tag:"Medium", cls:"tag-med", q:"Binary 1010 decimal mein kitna hota hai?", opts:["8","9","10","12"], ans:2 },
+  { tag:"Medium", cls:"tag-med", q:"Phishing kya hota hai?", opts:["Machli pakarna","Jhooti email/website se password churana","Computer tez karna","Virus delete karna"], ans:1 },
+  { tag:"Medium", cls:"tag-med", q:"Strong password konsa hai?", opts:["123456","ahmed123","Ahmed@2026!Secure","password"], ans:2 },
+  { tag:"Medium", cls:"tag-med", q:"2FA (Two-Factor Authentication) kis liye hota hai?", opts:["Phone tez karne ke liye","Account ki extra security ke liye","Internet free karne ke liye","Password bhoolne ke liye"], ans:1 },
+  { tag:"Medium", cls:"tag-med", q:"GPU zyada tar kis kaam ke liye use hota hai?", opts:["Sirf typing","Graphics, AI aur heavy calculations","Sirf music","Sirf printing"], ans:1 },
+  { tag:"Hard", cls:"tag-hard", q:"Agar A > B aur B > C hai, to kya sahi hai?", opts:["C > A","A > C","A = C","Kuch nahi kaha ja sakta"], ans:1 },
+  { tag:"Hard", cls:"tag-hard", q:"Chip designing mein transistor ka bunyadi kaam kya hai?", opts:["Bijli store karna","Signal ko switch / amplify karna","Screen roshan karna","Data print karna"], ans:1 },
+  { tag:"Hard", cls:"tag-hard", q:"Public WiFi par banking karna kyun risky hai?", opts:["Internet slow hota hai","Data chori ho sakta hai","Battery khatam hoti hai","Screen kharab hoti hai"], ans:1 },
+  { tag:"Hard", cls:"tag-hard", q:"Laptop achanak slow ho jaye to pehla sahi qadam kya hai?", opts:["Foran naya laptop le lena","Restart karke storage aur background apps check karna","Password change karna","Screen saaf karna"], ans:1 }
+];
+
+let startTime = null, timerInterval = null, violations = 0, elapsedSec = 0;
+
+function renderQuiz(){
+  const c = document.getElementById('quizContainer');
+  c.innerHTML = QUESTIONS.map((item,i)=>`
+    <div class="q-block">
+      <span class="q-tag ${item.cls}">${item.tag} • Q${i+1}</span>
+      <p style="font-family:'Montserrat',sans-serif; direction:ltr; text-align:left; line-height:1.6; font-size:0.95rem;">${item.q}</p>
+      ${item.opts.map((o,oi)=>`<label class="opt-label"><input type="radio" name="q${i}" value="${oi}"> <span style="font-family:'Montserrat',sans-serif; direction:ltr; text-align:left; font-size:0.92rem;">${o}</span></label>`).join('')}
+    </div>`).join('');
+}
+renderQuiz();
+
+function fmt(s){ const m=String(Math.floor(s/60)).padStart(2,'0'), ss=String(s%60).padStart(2,'0'); return m+':'+ss; }
+function startAssessment(){
+  document.getElementById('step0').classList.add('hidden');
+  document.getElementById('progressBar').classList.remove('hidden');
+  document.getElementById('step1').classList.remove('hidden');
+  document.getElementById('stepIndicator').textContent = 'Step 1 / 5';
+  startTime = Date.now(); elapsedSec = 0;
+  timerInterval = setInterval(()=>{
+    elapsedSec = Math.floor((Date.now()-startTime)/1000);
+    const t = document.getElementById('timerDisplay');
+    t.textContent = '⏱ ' + fmt(elapsedSec) + ' / 15:00';
+    if(elapsedSec > 900){ t.classList.remove('timer-ok'); t.classList.add('timer-warn'); }
+  }, 1000);
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function showStep(n){
+  [1,2,3,4,5].forEach(i=>document.getElementById('step'+i).classList.toggle('hidden', i!==n));
+  document.getElementById('stepSuccess').classList.add('hidden');
+  for(let i=1;i<=5;i++){ const d=document.getElementById('dot'+i); if(d) d.classList.toggle('active', i<=n); }
+  document.getElementById('stepIndicator').textContent = 'Step ' + n + ' / 5';
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function val(id){ return (document.getElementById(id).value||'').trim(); }
+function validPhone(v){ return /^03\d{9}$/.test(v.replace(/[\s-]/g,'')); }
+function validCNIC(v){ return /^\d{13}$/.test(v.replace(/-/g,'')); }
+function showErr(id, ok){ const el=document.getElementById('err-'+id); if(el) el.style.display = ok ? 'none':'block'; return ok; }
+
+function nextStep(cur, nxt){
+  if(cur===1){
+    if(!val('fullName') || !val('guardianName') || !val('city')){ alert('Step 1 ke tamam khane bharna zaroori hai.'); return; }
+    let ok = true;
+    ok = showErr('guardianPhone', validPhone(val('guardianPhone'))) && ok;
+    ok = showErr('cnic', validCNIC(val('cnic'))) && ok;
+    ok = showErr('whatsapp', validPhone(val('whatsapp'))) && ok;
+    if(!ok) return;
+    if(localStorage.getItem('asaadah_submitted_'+val('cnic').replace(/-/g,''))){ alert('Is CNIC par pehle hi form jama ho chuka hai. Sirf ek dafa submission allowed hai.'); return; }
+  }
+  if(cur===2){
+    if(!val('madrasah') || !val('religiousEdu') || !val('formalEdu') || !val('track') || !val('techReadiness')){ alert('Step 2 ke tamam khane bharna zaroori hai.'); return; }
+  }
+  if(cur===3){
+    let answered = 0; QUESTIONS.forEach((_,i)=>{ if(document.querySelector('input[name="q'+i+'"]:checked')) answered++; });
+    if(answered < QUESTIONS.length){ if(!confirm('Aap ne '+(QUESTIONS.length-answered)+' sawal ke jawab nahi diye. Baghair jawab ke aage barhna hai?')) return; }
+  }
+  if(cur===4){
+    if(!val('scenario') || !val('availability') || !val('motivation')){ alert('Step 4 ke tamam khane bharna zaroori hai.'); return; }
+    buildReview();
+  }
+  showStep(nxt);
+}
+function prevStep(cur, prv){ showStep(prv); }
+
+function calcScore(){
+  let correct = 0;
+  QUESTIONS.forEach((item,i)=>{ const s=document.querySelector('input[name="q'+i+'"]:checked'); if(s && parseInt(s.value)===item.ans) correct++; });
+  const accuracy = correct / QUESTIONS.length;
+  let speedBonus = 0;
+  if(accuracy >= 0.5 && elapsedSec <= 900){ speedBonus = Math.round(20 * (1 - elapsedSec/900)); }
+  const lateMinutes = elapsedSec > 900 ? Math.floor((elapsedSec-900)/60) : 0;
+  const timePenalty = lateMinutes * 2;
+  const violationPenalty = violations * 2;
+  const testScore = correct * 5; // 14 x 5 = 70 max
+  const finalScore = Math.max(0, testScore + speedBonus - timePenalty - violationPenalty);
+  return { correct, accuracy, speedBonus, lateMinutes, timePenalty, violationPenalty, testScore, finalScore };
+}
+function buildReview(){
+  const s = calcScore();
+  document.getElementById('reviewBox').innerHTML =
+    '<strong>Name:</strong> '+val('fullName')+'<br><strong>Guardian:</strong> '+val('guardianName')+' ('+val('guardianPhone')+')<br><strong>CNIC:</strong> '+val('cnic')+'<br><strong>WhatsApp:</strong> '+val('whatsapp')+'<br><strong>City:</strong> '+val('city')+'<br><strong>Madrasah:</strong> '+val('madrasah')+'<br><strong>Track:</strong> '+val('track')+'<br><strong>Availability:</strong> '+val('availability');
+  document.getElementById('scorePreview').textContent = 'Test: '+s.correct+'/14 correct • Test Score: '+s.testScore+'/70 • Speed Bonus: +'+s.speedBonus+' • Penalties: -'+(s.timePenalty+s.violationPenalty)+' • Final (est.): '+s.finalScore;
+}
+
+function addViolation(reason){
+  violations++;
+  document.getElementById('violationBadge').textContent = '🛡️ Alerts: ' + violations;
+  const a = document.getElementById('securityAlert');
+  a.style.display = 'block';
+  setTimeout(()=>{ a.style.display='none'; }, 3500);
+}
+document.addEventListener('visibilitychange', ()=>{ if(document.hidden && startTime) addViolation('tab-switch'); });
+window.addEventListener('blur', ()=>{ if(startTime) addViolation('window-blur'); });
+document.addEventListener('copy', e=>{ if(startTime){ e.preventDefault(); addViolation('copy'); } });
+document.addEventListener('paste', e=>{ if(startTime){ addViolation('paste'); } });
+document.addEventListener('contextmenu', e=>{ if(startTime){ e.preventDefault(); addViolation('right-click'); } });
+document.addEventListener('keydown', e=>{ if(e.key==='PrintScreen' && startTime){ addViolation('screenshot'); } });
+
+async function submitForm(){
+  const btn = document.getElementById('submitBtn');
+  const msg = document.getElementById('submitMsg');
+  const s = calcScore();
+  const refId = 'ASA-' + Date.now().toString().slice(-8);
+  const payload = {
+    refId, timestamp: new Date().toISOString(),
+    fullName: val('fullName'), guardianName: val('guardianName'), guardianPhone: val('guardianPhone'),
+    cnic: val('cnic'), whatsapp: val('whatsapp'), city: val('city'),
+    madrasah: val('madrasah'), reference: val('reference'), religiousEdu: val('religiousEdu'),
+    formalEdu: val('formalEdu'), track: val('track'), techReadiness: val('techReadiness'),
+    scenario: val('scenario'), availability: val('availability'), motivation: val('motivation'),
+    correctAnswers: s.correct, totalQuestions: QUESTIONS.length, testScore: s.testScore,
+    speedBonus: s.speedBonus, timePenalty: s.timePenalty, violationPenalty: s.violationPenalty,
+    violations, timeTakenSec: elapsedSec, finalScore: s.finalScore
+  };
+  btn.disabled = true; btn.textContent = 'Jama ho raha hai...';
+  msg.textContent = '';
+  try{
+    if(!APPS_SCRIPT_URL){
+      // Demo / offline mode: Apps Script URL nahi lagaya gaya, phir bhi success dikhayein
+      // taake form test ho sake. Asli data Sheet mein tab jayega jab URL lagayenge.
+      console.log('Demo mode — payload:', payload);
+    } else {
+      const res = await fetch(APPS_SCRIPT_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(payload) });
+      // no-cors mode mein response read nahi hota, is liye error na aaye to success manain
+    }
+    localStorage.setItem('asaadah_submitted_'+payload.cnic.replace(/-/g,''), refId);
+    if(timerInterval) clearInterval(timerInterval);
+    document.getElementById('refId').textContent = refId;
+    document.getElementById('finalScoreLine').textContent = 'Estimated Score: ' + s.finalScore + ' (Test ' + s.correct + '/14)';
+    [1,2,3,4,5].forEach(i=>document.getElementById('step'+i).classList.add('hidden'));
+    document.getElementById('progressBar').classList.add('hidden');
+    document.getElementById('stepSuccess').classList.remove('hidden');
+    window.scrollTo({top:0, behavior:'smooth'});
+  } catch(err){
+    msg.textContent = 'Submit mein masla aaya hai. Dobara koshish karein. (' + err.message + ')';
+    btn.disabled = false; btn.textContent = 'فارم جمع کروائیں / Submit Form ✓';
+  }
+}
+</script>
+</body>
+</html>
